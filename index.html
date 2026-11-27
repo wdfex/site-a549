@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游戏直通车 · 热门游戏官网一键直达</title>
+<style>
+:root{--bg:#070c1a;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.09);--txt:#eef2ff;--dim:#8f9dc4;--acc:#5b8cff;--acc2:#a86bff;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding:0 18px 60px;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 15% -10%,rgba(91,140,255,.28),transparent 60%),radial-gradient(800px 500px at 90% 0%,rgba(168,107,255,.22),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(56,214,199,.14),transparent 60%);pointer-events:none;z-index:0}
+.wrap{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+header{padding:70px 0 30px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#b9c6ea;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:7px 15px;border-radius:99px;letter-spacing:.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3ce0a8;box-shadow:0 0 10px #3ce0a8}
+h1{font-size:clamp(30px,5.2vw,48px);margin:20px 0 12px;letter-spacing:-1px;background:linear-gradient(100deg,#fff 10%,#9fc0ff 48%,#c9a6ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.sub{color:var(--dim);font-size:15px;line-height:1.7}
+.search{position:relative;max-width:520px;margin:28px auto 0}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);opacity:.5}
+.search input{width:100%;padding:16px 18px 16px 50px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);font-size:15px;outline:none;transition:.25s;backdrop-filter:blur(8px)}
+.search input::placeholder{color:#7b88ad}
+.search input:focus{border-color:rgba(91,140,255,.7);background:rgba(91,140,255,.12);box-shadow:0 0 0 4px rgba(91,140,255,.14)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:34px 0 26px}
+.tab{cursor:pointer;font-size:14px;padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#aab6d8;transition:.22s}
+.tab:hover{color:#fff;border-color:rgba(91,140,255,.55);transform:translateY(-2px)}
+.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;box-shadow:0 8px 22px -8px rgba(120,120,255,.9)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.card{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:.26s cubic-bezier(.2,.7,.3,1);position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(91,140,255,.16),transparent 55%);opacity:0;transition:.26s}
+.card:hover{transform:translateY(-5px);border-color:rgba(120,160,255,.5);box-shadow:0 20px 40px -20px rgba(20,40,120,.95),0 0 0 1px rgba(120,160,255,.12) inset;background:rgba(255,255,255,.085)}
+.card:hover::after{opacity:1}
+.ic{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,rgba(91,140,255,.3),rgba(168,107,255,.3));border:1px solid rgba(255,255,255,.12);position:relative;z-index:1}
+.tx{position:relative;z-index:1;min-width:0}
+.tx h3{font-size:16px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.tx p{font-size:12.5px;color:var(--dim);line-height:1.6;margin-bottom:7px}
+.url{font-size:11.5px;color:#6f9dff;letter-spacing:.3px}
+.empty{text-align:center;color:var(--dim);padding:60px 0;font-size:15px;display:none}
+footer{margin-top:46px;text-align:center;font-size:12.5px;color:#65729a;line-height:1.9}
+@media(max-width:520px){header{padding:44px 0 20px}.grid{gap:12px}.card{padding:15px}.ic{flex:0 0 42px;height:42px;font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="badge"><span class="dot"></span>全部为官方正版入口 · 点击新窗口打开</div>
+<h1>游戏直通车</h1>
+<p class="sub">精选热门游戏官方网站，点一下卡片，直达战场与峡谷</p>
+<div class="search">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa7cc" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input id="q" type="text" placeholder="搜索游戏名称，例如：和平精英">
+</div>
+</header>
+<nav class="tabs">
+<button class="tab on" data-cat="all">全部游戏</button>
+<button class="tab" data-cat="fps">射击竞技</button>
+<button class="tab" data-cat="moba">MOBA对战</button>
+<button class="tab" data-cat="open">开放世界</button>
+<button class="tab" data-cat="acg">二次元</button>
+<button class="tab" data-cat="relax">武侠休闲</button>
+</nav>
+<main class="grid" id="grid">
+<a class="card" href="https://gp.qq.com/" target="_blank" rel="noopener" data-cat="fps" data-key="和平精英 百人同场竞技 战术竞技">
+<div class="ic">🎯</div><div class="tx"><h3>和平精英</h3><p>百人同场竞技，战术竞技手游标杆</p><span class="url">gp.qq.com</span></div></a>
+<a class="card" href="https://cf.qq.com/" target="_blank" rel="noopener" data-cat="fps" data-key="穿越火线 枪战 经典">
+<div class="ic">🔫</div><div class="tx"><h3>穿越火线</h3><p>经典枪战射击，三亿鼠标的枪战梦想</p><span class="url">cf.qq.com</span></div></a>
+<a class="card" href="https://delta.qq.com/" target="_blank" rel="noopener" data-cat="fps" data-key="三角洲行动 战术射击 撤离">
+<div class="ic">🪖</div><div class="tx"><h3>三角洲行动</h3><p>全新战术射击，撤离战场硬核对决</p><span class="url">delta.qq.com</span></div></a>
+<a class="card" href="https://val.qq.com/" target="_blank" rel="noopener" data-cat="fps" data-key="无畏契约 英雄战术射击">
+<div class="ic">💥</div><div class="tx"><h3>无畏契约</h3><p>5V5 英雄战术射击，枪法与技能博弈</p><span class="url">val.qq.com</span></div></a>
+<a class="card" href="https://pvp.qq.com/" target="_blank" rel="noopener" data-cat="moba" data-key="王者荣耀 开黑 峡谷">
+<div class="ic">👑</div><div class="tx"><h3>王者荣耀</h3><p>5V5 公平竞技，随时随地组队开黑</p><span class="url">pvp.qq.com</span></div></a>
+<a class="card" href="https://lol.qq.com/" target="_blank" rel="noopener" data-cat="moba" data-key="英雄联盟 召唤师峡谷">
+<div class="ic">⚔️</div><div class="tx"><h3>英雄联盟</h3><p>召唤师峡谷，十年经典团队竞技</p><span class="url">lol.qq.com</span></div></a>
+<a class="card" href="https://ys.mihoyo.com/" target="_blank" rel="noopener" data-cat="open" data-key="原神 提瓦特 开放世界">
+<div class="ic">🌏</div><div class="tx"><h3>原神</h3><p>提瓦特大陆，自由探索的开放世界</p><span class="url">ys.mihoyo.com</span></div></a>
+<a class="card" href="https://mc.kurogames.com/" target="_blank" rel="noopener" data-cat="open" data-key="鸣潮 声骸 开放世界">
+<div class="ic">🌊</div><div class="tx"><h3>鸣潮</h3><p>声骸收集玩法，高自由度动作战斗</p><span class="url">mc.kurogames.com</span></div></a>
+<a class="card" href="https://sr.mihoyo.com/" target="_blank" rel="noopener" data-cat="acg" data-key="崩坏 星穹铁道 银河列车 回合制">
+<div class="ic">🚄</div><div class="tx"><h3>崩坏：星穹铁道</h3><p>登上银河列车，回合制星际冒险</p><span class="url">sr.mihoyo.com</span></div></a>
+<a class="card" href="https://ak.hypergryph.com/" target="_blank" rel="noopener" data-cat="acg" data-key="明日方舟 塔防 罗德岛">
+<div class="ic">🧩</div><div class="tx"><h3>明日方舟</h3><p>塔防策略对战，罗德岛的日常与战场</p><span class="url">ak.hypergryph.com</span></div></a>
+<a class="card" href="https://id5.163.com/" target="_blank" rel="noopener" data-cat="acg" data-key="第五人格 非对称对抗 庄园">
+<div class="ic">🎭</div><div class="tx"><h3>第五人格</h3><p>1V4 非对称对抗，庄园惊魂夜</p><span class="url">id5.163.com</span></div></a>
+<a class="card" href="https://www.yjwujian.cn/" target="_blank" rel="noopener" data-cat="relax" data-key="永劫无间 武侠 吃鸡">
+<div class="ic">🗡️</div><div class="tx"><h3>永劫无间</h3><p>多人武侠竞技，飞索纵横的江湖</p><span class="url">yjwujian.cn</span></div></a>
+<a class="card" href="https://n.163.com/" target="_blank" rel="noopener" data-cat="relax" data-key="逆水寒 江湖 武侠">
+<div class="ic">🏔️</div><div class="tx"><h3>逆水寒</h3><p>会呼吸的江湖，快意恩仇的武侠世界</p><span class="url">n.163.com</span></div></a>
+<a class="card" href="https://mc.163.com/" target="_blank" rel="noopener" data-cat="relax" data-key="我的世界 沙盒 方块 创造">
+<div class="ic">🧱</div><div class="tx"><h3>我的世界</h3><p>方块沙盒世界，想造什么就造什么</p><span class="url">mc.163.com</span></div></a>
+<a class="card" href="https://eggy.163.com/" target="_blank" rel="noopener" data-cat="relax" data-key="蛋仔派对 休闲 闯关 派对">
+<div class="ic">🥚</div><div class="tx"><h3>蛋仔派对</h3><p>欢乐派对闯关，和朋友一起翻车</p><span class="url">eggy.163.com</span></div></a>
+<a class="card" href="https://dns.qq.com/" target="_blank" rel="noopener" data-cat="fps" data-key="全民枪战 射击">
+<div class="ic">🎮</div><div class="tx"><h3>腾讯游戏大厅</h3><p>一键查看腾讯系全部游戏官网入口</p><span class="url">qq.com</span></div></a>
+</main>
+<div class="empty" id="empty">没有找到相关游戏，换个关键词试试～</div>
+<footer>本站仅整理各游戏官方入口，内容版权归对应厂商所有 · 点击卡片将在新标签页打开官网</footer>
+</div>
+<script>
+var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),tabs=[].slice.call(document.querySelectorAll('.tab')),empty=document.getElementById('empty'),cat='all';
+function render(){var k=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(cat==='all'||c.dataset.cat===cat)&&(k===''||c.dataset.key.toLowerCase().indexOf(k)>-1);c.style.display=ok?'':'none';if(ok)n++;});empty.style.display=n?'none':'block';}
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('on')});t.classList.add('on');cat=t.dataset.cat;render();});});
+q.addEventListener('input',render);
+</script>
+</body>
+</html>
